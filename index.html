@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes lettres et mes chiffres</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <button id="burger" class="btn btn-secondary btn-lg burger" aria-label="Menu et réglages" aria-haspopup="dialog">☰</button>
+    <h1 class="page-title">Mes lettres et mes chiffres</h1>
+    <nav class="menu" aria-label="Menu">
+      <button class="btn btn-secondary btn-xl" data-view="letters">🔤 Lettres</button>
+      <button class="btn btn-secondary btn-xl" data-view="numbers">🔢 Chiffres</button>
+      <button class="btn btn-secondary btn-xl" data-view="game">⭐ Jouer</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="letters" class="tiles" aria-label="Les lettres"></section>
+    <section id="numbers" class="tiles" aria-label="Les chiffres" hidden></section>
+
+    <section id="game" class="game" aria-label="Le jeu" hidden>
+      <div class="cluster game-bar">
+        <button class="btn btn-secondary btn-lg" data-mode="letters">Avec les lettres</button>
+        <button class="btn btn-secondary btn-lg" data-mode="numbers">Avec les chiffres</button>
+        <span class="badge badge-warning score">⭐ <span id="stars">0</span></span>
+      </div>
+      <button id="question" class="btn btn-primary question"></button>
+      <div id="choices" class="choices"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="progress" class="progress" aria-labelledby="progress-title" hidden>
+      <h2 id="progress-title" class="page-title">Progression</h2>
+      <p id="progress-message" class="page-desc" aria-live="polite"></p>
+      <div id="progress-content" class="stack stack-6"></div>
+      <button id="reset" class="btn btn-danger btn-lg">Effacer la progression</button>
+    </section>
+  </main>
+
+  <dialog id="drawer" class="drawer" aria-label="Menu et réglages">
+    <button id="drawer-close" class="btn btn-ghost btn-lg">✕ Fermer</button>
+    <button id="open-progress" class="btn btn-secondary btn-lg">📈 Progression</button>
+    <div class="nav-divider"></div>
+    <div class="options">
+    <fieldset class="option">
+      <legend class="form-label">Écriture des lettres</legend>
+      <label class="radio-group"><input type="radio" name="case" value="upper"><span class="label-text">ABC</span></label>
+      <label class="radio-group"><input type="radio" name="case" value="lower"><span class="label-text">abc</span></label>
+      <label class="radio-group"><input type="radio" name="case" value="both" checked><span class="label-text">Les deux</span></label>
+    </fieldset>
+    <fieldset class="option">
+      <legend class="form-label">Lecture auto du son</legend>
+      <label class="radio-group"><input type="radio" name="auto" value="on"><span class="label-text">Oui</span></label>
+      <label class="radio-group"><input type="radio" name="auto" value="off" checked><span class="label-text">Non</span></label>
+    </fieldset>
+    </div>
+  </dialog>
+
+  <dialog id="card" class="modal card-dialog" aria-labelledby="card-word">
+    <div class="modal-body detail">
+      <p id="card-symbol" class="symbol"></p>
+      <div id="card-picture" class="picture" aria-hidden="true"></div>
+      <p id="card-word" class="word"></p>
+      <div class="cluster detail-actions">
+        <button id="prev" class="btn btn-secondary btn-xl" aria-label="Précédent">⬅️</button>
+        <button id="again" class="btn btn-primary btn-xl" aria-label="Écouter encore">🔊</button>
+        <button id="next" class="btn btn-secondary btn-xl" aria-label="Suivant">➡️</button>
+        <button id="shuffle" class="btn btn-secondary btn-xl" aria-label="Au hasard">🔀</button>
+      </div>
+      <button id="close" class="btn btn-ghost btn-lg">Fermer</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

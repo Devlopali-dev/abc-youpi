@@ -1,0 +1,76 @@
+/* Spécifique à l'app : grosses cibles tactiles pour les 3-5 ans. Couleurs = tokens. */
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+.header, .main { max-width: 960px; margin: 0 auto; padding: var(--space-4); }
+.header { text-align: center; }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-4); }
+.menu .btn[aria-pressed="true"],
+.game-bar .btn[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+
+.header { position: relative; }
+.header .page-title { padding: 0 var(--space-12); }
+.burger { position: absolute; top: var(--space-3); right: var(--space-3); }
+.drawer {
+  margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(85vw, 320px); padding: var(--space-4);
+  border: 0; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-xl);
+}
+.drawer[open] { display: flex; flex-direction: column; gap: var(--space-3); }
+.drawer::backdrop { background: var(--color-overlay); }
+.option { display: flex; flex-direction: column; margin: var(--space-2) 0 0; padding: 0; border: 0; }
+.option legend { margin-bottom: var(--space-1); }
+.option .radio-group { align-items: center; padding: var(--space-2) 0; }
+.option input { width: 1.5rem; height: 1.5rem; accent-color: var(--color-primary); }
+
+.progress { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; }
+.progress p { margin: 0; }
+.progress h3 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
+.chips { justify-content: center; gap: var(--space-2); }
+.chips .badge { font-size: var(--text-lg); min-width: 3rem; justify-content: center; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--space-4); }
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  padding: var(--space-4); cursor: pointer; font: inherit; color: var(--color-text);
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+.tile:hover { transform: translateY(-4px); }
+.tile:active { transform: scale(.95); }
+.tile-symbol { font-size: var(--text-4xl); font-weight: var(--font-bold); color: var(--color-primary-text); line-height: 1; }
+.tile-picture { font-size: 3rem; line-height: 1.2; }
+
+.card-dialog { width: min(92vw, 480px); max-height: 92vh; overflow-y: auto; margin: auto; padding: 0; color: var(--color-text); }
+.card-dialog::backdrop { background: var(--color-overlay); }
+.detail { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; }
+.detail p { margin: 0; }
+.symbol { font-size: 6rem; font-weight: var(--font-bold); color: var(--color-primary-text); line-height: 1; }
+.picture { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); font-size: 7rem; line-height: 1.2; }
+.picture.many { font-size: 3.5rem; max-width: 22rem; }
+.word { font-size: var(--text-3xl); font-weight: var(--font-bold); }
+.detail-actions { justify-content: center; gap: var(--space-3); }
+.detail-actions .btn { padding-inline: var(--space-5); }
+
+.game { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+.game-bar { justify-content: center; gap: var(--space-3); }
+.score { font-size: var(--text-xl); }
+.question { font-size: 3rem; min-width: 12rem; padding: var(--space-4) var(--space-8); }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); width: 100%; }
+.choice {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--space-1);
+  min-height: 10rem; padding: var(--space-3); cursor: pointer;
+  font-size: 4.5rem; line-height: 1.1; color: var(--color-text);
+}
+.choice.many { font-size: 2rem; }
+.choice.right { background: var(--color-success-bg); border-color: var(--color-success); animation: pop var(--duration-slow) var(--ease-spring) 2; }
+.choice.wrong { opacity: .35; }
+.feedback { min-height: 2em; margin: 0; font-size: var(--text-2xl); font-weight: var(--font-bold); }
+
+@keyframes pop { 50% { transform: scale(1.08); } }
+
+@media (max-width: 480px) {
+  .choice { font-size: 3rem; min-height: 8rem; }
+  .choice.many { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
