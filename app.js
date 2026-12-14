@@ -99,20 +99,44 @@ const label = (set, item) => (set === 'letters' ? letterLabel(item.symbol) : ite
 const phrase = (set, item) =>
   set === 'letters' ? `${item.symbol.toLowerCase()}, comme ${item.word}` : `${item.symbol}. ${item.word}`;
 
-// ── Enregistrement (server.py + SQLite) ──
-// Sans serveur, l'application fonctionne : la progression n'est simplement pas gardée.
-function record(set, symbol, kind) {
-  fetch('api/events', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ set, symbol, kind }),
-  }).catch(() => {});
+// ── Enregistrement ──
+// Avec server.py : SQLite. Sans serveur (GitHub Pages, double-clic) : mémoire du navigateur.
+const STORAGE_KEY = 'progress';
+const hasServer = fetch('api/progress').then((response) => response.ok).catch(() => false);
+
+const localData = () => JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? { days: [], items: [] };
+
+async function record(set, symbol, kind) {
+  if (await hasServer) {
+    await fetch('api/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ set, symbol, kind }),
+    }).catch(() => {});
+    return;
+  }
+  const data = localData();
+  const today = new Date().toLocaleDateString('fr-CA'); // AAAA-MM-JJ, heure locale
+  if (!data.days.includes(today)) data.days.push(today);
+  let row = data.items.find((item) => item.set === set && item.symbol === symbol);
+  if (!row) data.items.push((row = { set, symbol, seen: 0, correct: 0, wrong: 0 }));
+  row[kind] += 1;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
 async function fetchProgress() {
+  if (!(await hasServer)) {
+    const data = localData();
+    return { days: data.days.length, items: data.items };
+  }
   const response = await fetch('api/progress');
   if (!response.ok) throw new Error(response.status);
   return response.json();
+}
+
+async function resetProgress() {
+  if (await hasServer) await fetch('api/progress', { method: 'DELETE' });
+  else localStorage.removeItem(STORAGE_KEY);
 }
 
 // ── Découvrir ──
@@ -269,7 +293,7 @@ async function showProgress() {
   try {
     data = await fetchProgress();
   } catch {
-    $('#progress-message').textContent = 'Lance « python3 server.py » puis ouvre http://localhost:8123 pour enregistrer la progression.';
+    $('#progress-message').textContent = 'Impossible de lire la progression.';
     return;
   }
   const total = (key) => data.items.reduce((sum, row) => sum + row[key], 0);
@@ -311,7 +335,7 @@ $('#open-progress').addEventListener('click', () => {
 });
 $('#reset').addEventListener('click', async () => {
   if (!confirm('Effacer toute la progression ? Cette action est définitive.')) return;
-  await fetch('api/progress', { method: 'DELETE' });
+  await resetProgress();
   $('#stars').textContent = stars = 0;
   showProgress();
 });
